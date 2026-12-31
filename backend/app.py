@@ -5,8 +5,15 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
 
+from pymysql.err import DataError, IntegrityError
+
 from auth import auth
-from db import query
+from clients import clients
+from enquiries import enquiries
+from leads import leads
+from projects import projects
+from quotations import quotations
+from services import services
 
 load_dotenv()
 
@@ -14,12 +21,14 @@ app = Flask(__name__)
 app.config["JWT_SECRET_KEY"] = os.environ["JWT_SECRET"]
 CORS(app, origins=["http://localhost:5173"])
 JWTManager(app)
-app.register_blueprint(auth)
+for blueprint in (auth, clients, services, enquiries, leads, quotations, projects):
+    app.register_blueprint(blueprint)
 
 
-@app.get("/api/services")
-def services():
-    return jsonify(query("SELECT * FROM services WHERE is_visible=TRUE"))
+@app.errorhandler(IntegrityError)
+@app.errorhandler(DataError)
+def bad_data(error):
+    return jsonify(error="Invalid data"), 400
 
 
 if __name__ == "__main__":
