@@ -14,6 +14,9 @@ from leads import leads
 from projects import projects
 from quotations import quotations
 from services import services
+from staff import staff
+from tasks import tasks
+from tickets import tickets
 
 load_dotenv()
 
@@ -21,7 +24,7 @@ app = Flask(__name__)
 app.config["JWT_SECRET_KEY"] = os.environ["JWT_SECRET"]
 CORS(app, origins=["http://localhost:5173"])
 JWTManager(app)
-for blueprint in (auth, clients, services, enquiries, leads, quotations, projects):
+for blueprint in (auth, clients, services, enquiries, leads, quotations, projects, staff, tasks, tickets):
     app.register_blueprint(blueprint)
 
 
