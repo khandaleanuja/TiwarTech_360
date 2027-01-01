@@ -10,8 +10,13 @@ import Enquiries from "./pages/Enquiries.jsx";
 import Leads from "./pages/Leads.jsx";
 import Quotations from "./pages/Quotations.jsx";
 import Projects from "./pages/Projects.jsx";
-
-const PAGES = { "/clients": <Clients />, "/services": <Services />, "/enquiries": <Enquiries />, "/leads": <Leads />,"/quotations": <Quotations />, "/projects": <Projects /> };
+import Staff from "./pages/Staff.jsx";
+import Tasks from "./pages/Tasks.jsx";
+import Tickets from "./pages/Tickets.jsx";
+import Invoices from "./pages/Invoices.jsx";
+import Dashboard from "./pages/Dashboard.jsx";
+const PAGES = { "/clients": <Clients />, "/services": <Services />, "/enquiries": <Enquiries />, "/leads": <Leads />,"/quotations": <Quotations />, "/projects": <Projects />,
+    "/staff": <Staff />, "/tasks": <Tasks />, "/tickets": <Tickets />, "/invoices": <Invoices />, "/": <Dashboard />};
 
 export default function App() {
   const role = localStorage.getItem("role");
