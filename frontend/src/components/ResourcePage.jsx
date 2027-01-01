@@ -41,7 +41,8 @@ export default function ResourcePage({ title, url, columns, fields, postUrl, act
       {fields && (
         <Stack component="form" direction="row" sx={{ flexWrap: "wrap", gap: 2 }} onSubmit={submit}>
           {fields.map((f) => (
-            <TextField key={f.name} label={f.label} size="small" required sx={{ minWidth: 220 }}
+            <TextField key={f.name} label={f.label} size="small" required={!f.optional} type={f.type} sx={{ minWidth: 220 }}
+              slotProps={f.type === "date" ? { inputLabel: { shrink: true } } : undefined}
               select={!!f.options} value={form[f.name] || ""}
               onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}>
               {f.options?.map((o) => <MenuItem key={o.value} value={o.value}>{o.label}</MenuItem>)}

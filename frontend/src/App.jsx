@@ -8,8 +8,10 @@ import Clients from "./pages/Clients.jsx";
 import Services from "./pages/Services.jsx";
 import Enquiries from "./pages/Enquiries.jsx";
 import Leads from "./pages/Leads.jsx";
+import Quotations from "./pages/Quotations.jsx";
+import Projects from "./pages/Projects.jsx";
 
-const PAGES = { "/clients": <Clients />, "/services": <Services />, "/enquiries": <Enquiries />, "/leads": <Leads /> };
+const PAGES = { "/clients": <Clients />, "/services": <Services />, "/enquiries": <Enquiries />, "/leads": <Leads />,"/quotations": <Quotations />, "/projects": <Projects /> };
 
 export default function App() {
   const role = localStorage.getItem("role");
