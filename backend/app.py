@@ -26,7 +26,7 @@ app = Flask(__name__)
 app.config["JWT_SECRET_KEY"] = os.environ["JWT_SECRET"]
 CORS(app, origins=["http://localhost:5173"])
 JWTManager(app)
-for blueprint in (auth, clients, services, enquiries, leads, quotations, projects, staff, tasks, tickets):
+for blueprint in (auth, clients, services, enquiries, leads, quotations, projects, staff, tasks, tickets,dashboard,invoices):
     app.register_blueprint(blueprint)
 
 
