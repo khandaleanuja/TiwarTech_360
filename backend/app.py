@@ -9,6 +9,8 @@ from pymysql.err import DataError, IntegrityError
 
 from auth import auth
 from clients import clients
+from dashboard import dashboard
+from invoices import invoices
 from enquiries import enquiries
 from leads import leads
 from projects import projects
